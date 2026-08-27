@@ -15,7 +15,7 @@ export const createUser = async (req , res) =>{
         }
 
         const saveUser = await NewUser.save();
-        res.status(200).json({messaeg:"User Created Sucessfully!", saveUser})
+        res.status(200).json({message:"User Created Sucessfully!", saveUser})
       
     } 
     catch (error) {

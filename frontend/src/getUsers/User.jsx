@@ -1,8 +1,9 @@
 import React from 'react'
-import { SquarePen } from 'lucide-react';
+import {SquarePen } from 'lucide-react';
 import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useEffect } from 'react';
+import {Link} from "react-router-dom"
 import axios from 'axios';
 export default function User() {
     const [users , setUsers] = useState([]);
@@ -37,11 +38,11 @@ export default function User() {
         </p>
       </div>
 
-      <button
+      <Link to={"/add"}
         className="rounded-lg cursor-pointer bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
       >
-        + Add User
-      </button>
+        <span>+ Add User</span>
+      </Link>
     </div>
 
     {/* Table Card */}
