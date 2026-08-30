@@ -33,13 +33,11 @@ export default function AddUser() {
       "http://localhost:4000/api/post",
       user
     );
-
     toast.success(response.data.message, {position: "top-left",});
     navigate("/");
 
   } catch (error) {
     // console.log(error);
-
     toast.error("User Already Exist", { position: "top-left",});
   }
 };
