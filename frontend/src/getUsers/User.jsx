@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import {Link} from "react-router-dom"
 import axios from 'axios';
+import toast from 'react-hot-toast';
 export default function User() {
     const [users , setUsers] = useState([]);
 
@@ -22,8 +23,20 @@ export default function User() {
        fetchData();
 
     },[])
-    
-  return (
+     const deleteUser = async (userId) => {
+      try {
+        
+       const res = await axios.delete(`http://localhost:4000/api/delete/${userId}`)
+
+          setUsers((prevUser) => prevUser.filter((user)=> user._id !== userId));
+          toast.success(res.data.message,{position:"top-left"})
+       
+         } catch (error) {
+           
+           console.log(error)
+      }
+       }
+  return (  
    <div className="min-h-screen bg-gray-100 p-6">
   <div className="mx-auto max-w-7xl">
 
@@ -117,13 +130,14 @@ export default function User() {
               <td className="px-6 py-4">
                 <div className="flex justify-center gap-2">
 
-                  <button
+                  <Link to={`/update/${user._id}`}
                     className="rounded-lg cursor-pointer bg-blue-600 px-3 py-2 text-sm font-medium text-blue-600 transition hover:bg-blue-700 text-white"
                   >
                     <SquarePen />
-                  </button>
+                  </Link>
 
                   <button
+                  onClick={() => deleteUser(user._id)}
                     className="rounded-lg bg-red-500 px-3 py-2 text-sm font-medium text-red-600 transition cursor-pointer hover:bg-red-600 text-white"
                   >
                     <Trash2/>
